@@ -1,0 +1,177 @@
+{
+  "project": "Susu Escrow",
+  "workstream": "A — Soroban Contract + Testnet Deploy",
+  "deployed_at_utc": "2026-12-27T16:15:09.897Z",
+  "network": {
+    "name": "testnet",
+    "passphrase": "Test SDF Network ; September 2015",
+    "rpc_url": "https://soroban-testnet.stellar.org",
+    "horizon_url": "https://horizon-testnet.stellar.org",
+    "explorer_contract_url": "https://stellar.expert/explorer/testnet/contract/CB2O7LGBEOC4YJQTZPQPAVPOCN4SGMN6P3RIBCPJGTKZZPN2ZTMAGUAW",
+    "stellar_lab_url": "https://lab.stellar.org/r/testnet/contract/CB2O7LGBEOC4YJQTZPQPAVPOCN4SGMN6P3RIBCPJGTKZZPN2ZTMAGUAW"
+  },
+  "toolchain": {
+    "rustc": "1.101.0 (4fe83d837 2026-12-22)",
+    "target": "wasm32v1-none",
+    "stellar_cli": "30.0.1 (f2a7b74175c34585f3b30a1abf42a2d41cbcc390)",
+    "soroban_sdk": "30.1.0 (resolved from soroban-sdk = \"30.0.0\")",
+    "protocol": 30
+  },
+  "contract": {
+    "name": "susu_escrow",
+    "contract_id": "CB2O7LGBEOC4YJQTZPQPAVPOCN4SGMN6P3RIBCPJGTKZZPN2ZTMAGUAW",
+    "wasm_hash": "62d48a6181d840e39bf0e2ede555c62d5a1c3c1de1723ac1849ac83c7176fa48",
+    "wasm_path": "/workspace/susu-escrow/contracts/target/wasm32v1-none/release/susu_escrow.wasm",
+    "wasm_bytes": 15173,
+    "bindings_ts_dir": "/workspace/susu-escrow/contracts/bindings",
+    "abi_json_path": "/workspace/susu-escrow/contracts/bindings/abi.json",
+    "risk_gate_doc": "/workspace/susu-escrow/contracts/RISK_GATE.md",
+    "exported_functions": [
+      "create_invoice",
+      "fund",
+      "mark_funded",
+      "submit_milestone",
+      "approve_milestone",
+      "claim_after_review",
+      "refund_unreleased",
+      "cancel",
+      "get_invoice",
+      "obligations",
+      "obligations_for",
+      "get_invoice_count",
+      "list_invoices"
+    ]
+  },
+  "token": {
+    "asset": "native (XLM testnet)",
+    "sac_contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "decimals": 7
+  },
+  "risk_gate_protocol_30_muxed_w_addresses": {
+    "verdict": "GO_OFFCHAIN_DERIVATION_ONCHAIN_SAC_MUXED_TRANSFER",
+    "in_contract_derivation_supported": false,
+    "reason": "soroban-sdk 30.1.0 MuxedAddress has no production WASM constructor from (Address, u64); testutils::MuxedAddress::new is test-only. Per spec, deposit_address(id) is dropped from the contract.",
+    "frontend_derivation": "Derive W... address off-chain from (contract_id, invoice_id: u64) using @stellar/stellar-sdk@17.4.0 StrKey.encodeMuxedContract (version byte 22 << 3 = 0xb0).",
+    "onchain_sac_muxed_verified": true,
+    "verified_w_address_invoice_2": "WB2O7LGBEOC4YJQTZPQPAVPOCN4SGMN6P3RIBCPJGTKZZPN2ZTMAGAAAAAAAAAAAAIC6E",
+    "verified_sac_muxed_transfer_tx": "8a4d9d84311a0f19cfd0316d4ecddfd8da418f25576cd7b3643993d3e7b06dfe"
+  },
+  "unit_tests": {
+    "command": "cargo test",
+    "passed": 12,
+    "failed": 0,
+    "warnings": 0
+  },
+  "public_demo_accounts": {
+    "note": "Disposable Friendbot-funded Testnet accounts. Secret keys are stored only in local Stellar CLI keystore (~/.config/stellar/identity/) and NEVER in the repo.",
+    "deployer": "GBMU7K2GZ22O7FERPOV64A5OUDWG4GGF2X77LWI3DKNERY3EYTS4LD76",
+    "freelancer": "GD2PRH3BKK7GWR63Y5EYBKGLTFMM5YA5IKDF7Z5YRR5EMBZLG4XAAA6C",
+    "client": "GBRKU2FAK5E6JVIRVFWSSAWT5TE4I3XI6SDKSQR2ZUBFFEGTUQW552UW"
+  },
+  "transactions": [
+    {
+      "action": "upload_wasm",
+      "scenario": "Deploy",
+      "hash": "9577aa0dbba3d3ecf870eb708f348f1f30e3dea6b124938ef7319482abfdf036",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/9577aa0dbba3d3ecf870eb708f348f1f30e3dea6b124938ef7319482abfdf036"
+    },
+    {
+      "action": "deploy_contract",
+      "scenario": "Deploy",
+      "hash": "ed320611fdb8e9766791f0ca196e1472606b68f5fdb4f6bdc669a1b59af46af8",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/ed320611fdb8e9766791f0ca196e1472606b68f5fdb4f6bdc669a1b59af46af8"
+    },
+    {
+      "action": "create_invoice (id=1, 5+5 XLM)",
+      "scenario": "Invoice #1 — Direct fund & approve",
+      "hash": "a4ada79bfc08931fb60d18e1f015732bc472c7ad8e2e9c89365781b157611028",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/a4ada79bfc08931fb60d18e1f015732bc472c7ad8e2e9c89365781b157611028"
+    },
+    {
+      "action": "fund (id=1, direct)",
+      "scenario": "Invoice #1 — Direct fund & approve",
+      "hash": "bf6d48bf2c225e3a02d305d15e87435d9c6091a4722168ed78de38d2eab23ea9",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/bf6d48bf2c225e3a02d305d15e87435d9c6091a4722168ed78de38d2eab23ea9"
+    },
+    {
+      "action": "submit_milestone (id=1, index=0)",
+      "scenario": "Invoice #1 — Direct fund & approve",
+      "hash": "fc34714f7e3cf9fc87a5735964005b8068f4d5a6c567a64ad4371fc801b442e2",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/fc34714f7e3cf9fc87a5735964005b8068f4d5a6c567a64ad4371fc801b442e2"
+    },
+    {
+      "action": "approve_milestone (id=1, index=0)",
+      "scenario": "Invoice #1 — Direct fund & approve",
+      "hash": "d3c7b5220813c23db936a8295c1c7b137557ac073c4a602cc1b2fc64a2a16cbf",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/d3c7b5220813c23db936a8295c1c7b137557ac073c4a602cc1b2fc64a2a16cbf"
+    },
+    {
+      "action": "submit_milestone (id=1, index=1)",
+      "scenario": "Invoice #1 — Direct fund & approve",
+      "hash": "d9f454c08c068b3fa97c0b9c2fe8f9f34968c2ed140a12bb81f9ad58ea2181b4",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/d9f454c08c068b3fa97c0b9c2fe8f9f34968c2ed140a12bb81f9ad58ea2181b4"
+    },
+    {
+      "action": "approve_milestone (id=1, index=1 -> Completed)",
+      "scenario": "Invoice #1 — Direct fund & approve",
+      "hash": "326e2d561a4df156c58a68422f85806a1c7a328743d7dc87e2ef0bf546731ad3",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/326e2d561a4df156c58a68422f85806a1c7a328743d7dc87e2ef0bf546731ad3"
+    },
+    {
+      "action": "create_invoice (id=2, 2 XLM, 15s review_window)",
+      "scenario": "Invoice #2 — Protocol 30 Muxed W... deposit & auto-claim",
+      "hash": "a3d1808880ee1b5abea7e0c976efe22e4c400d422cadc8e786b643e64e33e62d",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/a3d1808880ee1b5abea7e0c976efe22e4c400d422cadc8e786b643e64e33e62d"
+    },
+    {
+      "action": "sac_transfer_to_muxed_W_address (id=2, W=WB2O7...IC6E, 2 XLM)",
+      "scenario": "Invoice #2 — Protocol 30 Muxed W... deposit & auto-claim",
+      "hash": "8a4d9d84311a0f19cfd0316d4ecddfd8da418f25576cd7b3643993d3e7b06dfe",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/8a4d9d84311a0f19cfd0316d4ecddfd8da418f25576cd7b3643993d3e7b06dfe"
+    },
+    {
+      "action": "mark_funded (id=2, muxed)",
+      "scenario": "Invoice #2 — Protocol 30 Muxed W... deposit & auto-claim",
+      "hash": "309bd61a63a5216889bbe1cd535f8e6be887c69ca63927f0873499e7a7205433",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/309bd61a63a5216889bbe1cd535f8e6be887c69ca63927f0873499e7a7205433"
+    },
+    {
+      "action": "submit_milestone (id=2, index=0)",
+      "scenario": "Invoice #2 — Protocol 30 Muxed W... deposit & auto-claim",
+      "hash": "2c87dc5b5b62de97781f167ffd0e929d08a8afe501592678c3cc2ffdbeed3e70",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/2c87dc5b5b62de97781f167ffd0e929d08a8afe501592678c3cc2ffdbeed3e70"
+    },
+    {
+      "action": "claim_after_review (id=2, index=0 -> Completed, auto=true)",
+      "scenario": "Invoice #2 — Protocol 30 Muxed W... deposit & auto-claim",
+      "hash": "63762cfc5eeae0dfdbb7e3ad5229aa5b701432d082573dbe35278c4d91ff353d",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/63762cfc5eeae0dfdbb7e3ad5229aa5b701432d082573dbe35278c4d91ff353d"
+    },
+    {
+      "action": "create_invoice (id=3, 1.5 XLM, 20s deadline)",
+      "scenario": "Invoice #3 — Missed deadline refund",
+      "hash": "06df6de20da671d08c1611587c94ad2a76950be0e05441477eb209d29fde8f74",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/06df6de20da671d08c1611587c94ad2a76950be0e05441477eb209d29fde8f74"
+    },
+    {
+      "action": "fund (id=3, direct)",
+      "scenario": "Invoice #3 — Missed deadline refund",
+      "hash": "e1fcc6dceb64db00bfd4a347d3a56038a5548d47bde0dec411f9f1db8e7793cc",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/e1fcc6dceb64db00bfd4a347d3a56038a5548d47bde0dec411f9f1db8e7793cc"
+    },
+    {
+      "action": "refund_unreleased (id=3 -> Refunded, 1.5 XLM)",
+      "scenario": "Invoice #3 — Missed deadline refund",
+      "hash": "e84c7fbb0ab2ad67ca9ddeb4051b024401dc4617a670c99dd1652ebeb732cc29",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/e84c7fbb0ab2ad67ca9ddeb4051b024401dc4617a670c99dd1652ebeb732cc29"
+    }
+  ],
+  "verified_onchain_state": {
+    "invoice_count": 3,
+    "obligations_stroops": "0",
+    "invoice_1_status": "Completed",
+    "invoice_2_status": "Completed",
+    "invoice_3_status": "Refunded"
+  },
+  "vercel_url": "https://susu-escrow.vercel.app"
+}
